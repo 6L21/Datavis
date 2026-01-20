@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disney : Le Monopole à Venir ?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #000;
+        color: #fff;
+      }
+
+      .slide {
+        min-height: 100vh;
+        display: none;
+        animation: fadeIn 0.8s ease-in-out;
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes zoom-in {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .float {
+        animation: float 3s ease-in-out infinite;
+      }
+      .pulse-glow {
+        animation: pulse-glow 3s ease-in-out infinite;
+      }
+      .zoom-in {
+        animation: zoom-in 0.6s ease-out;
+      }
+
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          #ffd700 0%,
+          #ffa500 50%,
+          #ff6b6b 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-progress {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 4px;
+        background: #ffd700;
+        transition: width 0.3s;
+        z-index: 100;
+      }
+
+      .timer {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-weight: bold;
+        color: #ffd700;
+        z-index: 100;
+        border: 2px solid #ffd700;
+      }
+
+      .vintage-frame {
+        border: 8px solid #8b7355;
+        box-shadow: 0 0 30px rgba(139, 115, 85, 0.5),
+          inset 0 0 20px rgba(0, 0, 0, 0.3);
+        position: relative;
+      }
+
+      .vintage-frame::before {
+        content: '';
+        position: absolute;
+        inset: -12px;
+        border: 2px solid #654321;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body class="overflow-hidden">
+    <!-- Timer -->
+    <div class="timer" id="timer">00:00 / 03:00</div>
+
+    <!-- Progress Bar -->
+    <div class="nav-progress" id="progress"></div>
+
+    <!-- ========================================
+       ACTE 1: LE HOOK - "Vous Souvenez-Vous...?" 
+       [0:00 - 0:30]
+       ======================================== -->
+    <div class="slide active">
+      <div
+        class="w-full min-h-screen bg-gradient-to-br from-black via-gray-900 to-black flex items-center justify-center relative overflow-hidden"
+      >
+        <!-- Vintage Film Effect Background -->
+        <div class="absolute inset-0 opacity-20">
+          <div
+            class="absolute top-1/4 left-1/4 w-96 h-96 bg-yellow-600 rounded-full blur-3xl pulse-glow"
+          ></div>
+          <div
+            class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-500 rounded-full blur-3xl pulse-glow"
+            style="animation-delay: 1.5s"
+          ></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl px-8 text-center">
+          <!-- Title -->
+          <h1 class="text-7xl font-black mb-12 float">
+            <span class="gradient-text">Vous Souvenez-Vous...?</span>
+          </h1>
+
+          <!-- Classic Disney Movies Grid -->
+          <div class="grid grid-cols-3 gap-8 mb-12">
+            <!-- Snow White (1937) -->
+            <div
+              class="vintage-frame rounded-xl overflow-hidden zoom-in"
+              style="animation-delay: 0.1s"
+            >
+              <div
+                class="bg-gradient-to-br from-red-900 to-blue-900 p-8 h-64 flex flex-col items-center justify-center"
+              >
+                <div class="text-7xl mb-4">🍎</div>
+                <div class="text-2xl font-bold text-white">Snow White</div>
+                <div class="text-sm text-gray-300 mt-2">1937</div>
+              </div>
+            </div>
+
+            <!-- Bambi (1942) -->
+            <div
+              class="vintage-frame rounded-xl overflow-hidden zoom-in"
+              style="animation-delay: 0.3s"
+            >
+              <div
+                class="bg-gradient-to-br from-green-900 to-amber-900 p-8 h-64 flex flex-col items-center justify-center"
+              >
+                <div class="text-7xl mb-4">🦌</div>
+                <div class="text-2xl font-bold text-white">Bambi</div>
+                <div class="text-sm text-gray-300 mt-2">1942</div>
+              </div>
+            </div>
+
+            <!-- Fantasia (1940) -->
+            <div
+              class="vintage-frame rounded-xl overflow-hidden zoom-in"
+              style="animation-delay: 0.5s"
+            >
+              <div
+                class="bg-gradient-to-br from-purple-900 to-indigo-900 p-8 h-64 flex flex-col items-center justify-center"
+              >
+                <div class="text-7xl mb-4">🎩✨</div>
+                <div class="text-2xl font-bold text-white">Fantasia</div>
+                <div class="text-sm text-gray-300 mt-2">1940</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- The Twist -->
+          <div class="mt-16 zoom-in" style="animation-delay: 0.8s">
+            <p class="text-5xl font-black mb-6 text-white">
+              Mais le Disney d'aujourd'hui...
+            </p>
+            <p class="text-6xl font-black gradient-text">
+              EST COMPLÈTEMENT DIFFÉRENT
+            </p>
+          </div>
+
+          <!-- Hint -->
+          <div
+            class="absolute bottom-12 left-1/2 transform -translate-x-1/2 text-gray-400 text-sm animate-bounce"
+          >
+            Cliquez ou appuyez sur → pour continuer
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+       ACTE 2: LA STRATÉGIE - "La Frénésie d'Acquisitions"
+       [0:30 - 1:10]
+       ======================================== -->
+    <div class="slide">
+      <div
+        class="w-full min-h-screen bg-gradient-to-br from-black via-blue-950 to-black flex items-center justify-center relative overflow-hidden"
+      >
+        <div class="absolute inset-0 opacity-20">
+          <div
+            class="absolute top-1/3 right-1/3 w-96 h-96 bg-blue-600 rounded-full blur-3xl pulse-glow"
+          ></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl px-8 w-full">
+          <div class="text-center mb-12">
+            <div class="text-7xl mb-6">💰</div>
+            <h2 class="text-6xl font-black mb-6">La Frénésie d'Acquisitions</h2>
+            <p class="text-3xl text-yellow-400 font-bold italic">
+              "Disney ne crée plus... <br />Il acquiert stratégiquement les
+              meilleurs"
+            </p>
+          </div>
+
+          <!-- Timeline Visualization -->
+          <div id="timeline-container" style="min-height: 450px">
+            <svg id="timeline-svg" width="100%" height="450"></svg>
+          </div>
+
+          <!-- Key Stat -->
+          <div class="text-center mt-12">
+            <div
+              class="inline-block bg-blue-900/40 backdrop-blur-xl border-2 border-blue-500 rounded-2xl px-12 py-6"
+            >
+              <div class="text-6xl font-black text-yellow-400 mb-2">
+                86,9 Mds$
+              </div>
+              <p class="text-xl text-gray-300">
+                Dépensés en acquisitions depuis 2006
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+       ACTE 3: LES RÉSULTATS - "Domination du Box Office"
+       [1:10 - 1:50]
+       ======================================== -->
+    <div class="slide">
+      <div
+        class="w-full min-h-screen bg-gradient-to-br from-black via-purple-950 to-black flex items-center justify-center relative overflow-hidden"
+      >
+        <div class="absolute inset-0 opacity-20">
+          <div
+            class="absolute bottom-1/3 left-1/3 w-96 h-96 bg-purple-600 rounded-full blur-3xl pulse-glow"
+          ></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl px-8 w-full">
+          <div class="text-center mb-12">
+            <div class="text-7xl mb-6">👑</div>
+            <h2 class="text-6xl font-black mb-6">Les Résultats</h2>
+            <p class="text-3xl text-yellow-400 font-bold">
+              Retour sur Investissement :
+              <span class="text-green-400">SPECTACULAIRE</span>
+            </p>
+          </div>
+
+          <!-- ROI Comparison -->
+          <div class="grid grid-cols-2 gap-8 mb-12">
+            <!-- Investment -->
+            <div
+              class="bg-gradient-to-br from-red-900/30 to-red-700/30 backdrop-blur-xl border-2 border-red-500 rounded-2xl p-8"
+            >
+              <div class="text-center">
+                <div class="text-5xl mb-4">💸</div>
+                <div class="text-2xl text-gray-300 mb-3">Total Investi</div>
+                <div class="text-6xl font-black text-red-400">19,6 Mds$</div>
+                <div class="mt-6 space-y-2 text-left text-lg">
+                  <div
+                    class="flex justify-between border-b border-red-500/30 pb-2"
+                  >
+                    <span class="text-gray-400">Marvel (2009)</span>
+                    <span class="text-white font-bold">4,4 Mds$</span>
+                  </div>
+                  <div
+                    class="flex justify-between border-b border-red-500/30 pb-2"
+                  >
+                    <span class="text-gray-400">Lucasfilm (2012)</span>
+                    <span class="text-white font-bold">4,0 Mds$</span>
+                  </div>
+                  <div
+                    class="flex justify-between border-b border-red-500/30 pb-2"
+                  >
+                    <span class="text-gray-400">Pixar (2006)</span>
+                    <span class="text-white font-bold">7,4 Mds$</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-400">Fox (2019)</span>
+                    <span class="text-white font-bold">71,3 Mds$</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Returns -->
+            <div
+              class="bg-gradient-to-br from-green-900/30 to-green-700/30 backdrop-blur-xl border-2 border-green-500 rounded-2xl p-8"
+            >
+              <div class="text-center">
+                <div class="text-5xl mb-4">💰</div>
+                <div class="text-2xl text-gray-300 mb-3">Box Office Généré</div>
+                <div
+                  class="text-6xl font-black text-green-400"
+                  id="total-revenue"
+                >
+                  138+ Mds$
+                </div>
+
+                <!-- ROI Pie Chart -->
+                <div id="roi-pie-container" class="mt-8">
+                  <svg id="roi-pie-svg" width="100%" height="300"></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Stat -->
+          <div class="text-center">
+            <div
+              class="inline-block bg-purple-900/40 backdrop-blur-xl border-2 border-purple-500 rounded-2xl px-12 py-6"
+            >
+              <p class="text-3xl text-white mb-2">
+                Chaque dollar investi a généré
+              </p>
+              <div class="text-7xl font-black text-yellow-400">7$+</div>
+              <p class="text-xl text-gray-400 mt-2">de revenus au box office</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+       ACTE 4: L'ÉCOSYSTÈME - "Le Piège" + OpenAI
+       [1:50 - 2:30]
+       ======================================== -->
+    <div class="slide">
+      <div
+        class="w-full min-h-screen bg-gradient-to-br from-black via-cyan-950 to-black flex items-center justify-center relative overflow-hidden"
+      >
+        <div class="absolute inset-0 opacity-20">
+          <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-600 rounded-full blur-3xl pulse-glow"
+          ></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl px-8 w-full">
+          <div class="text-center mb-12">
+            <div class="text-7xl mb-6">🕸️</div>
+            <h2 class="text-6xl font-black mb-6">L'Écosystème</h2>
+            <p class="text-3xl text-yellow-400 font-bold">
+              "Ce ne sont pas que des films... C'est un univers fermé"
+            </p>
+          </div>
+
+          <!-- Ecosystem Network Graph -->
+          <div id="ecosystem-container" style="min-height: 500px">
+            <svg id="ecosystem-svg" width="100%" height="500"></svg>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-4 gap-6 mt-12">
+            <div
+              class="bg-gradient-to-br from-blue-900/40 to-blue-700/40 backdrop-blur-xl border border-blue-500/50 rounded-xl p-6 text-center"
+            >
+              <div class="text-4xl mb-2">🎬</div>
+              <div class="text-3xl font-black text-blue-400">40%</div>
+              <p class="text-sm text-gray-400">Part Box Office</p>
+            </div>
+            <div
+              class="bg-gradient-to-br from-purple-900/40 to-purple-700/40 backdrop-blur-xl border border-purple-500/50 rounded-xl p-6 text-center"
+            >
+              <div class="text-4xl mb-2">📺</div>
+              <div class="text-3xl font-black text-purple-400">228M</div>
+              <p class="text-sm text-gray-400">Abonnés Disney+</p>
+            </div>
+            <div
+              class="bg-gradient-to-br from-pink-900/40 to-pink-700/40 backdrop-blur-xl border border-pink-500/50 rounded-xl p-6 text-center"
+            >
+              <div class="text-4xl mb-2">🎢</div>
+              <div class="text-3xl font-black text-pink-400">12</div>
+              <p class="text-sm text-gray-400">Parcs à Thème</p>
+            </div>
+            <div
+              class="bg-gradient-to-br from-yellow-900/40 to-yellow-700/40 backdrop-blur-xl border border-yellow-500/50 rounded-xl p-6 text-center"
+            >
+              <div class="text-4xl mb-2">🛍️</div>
+              <div class="text-3xl font-black text-yellow-400">5,6 Mds$</div>
+              <p class="text-sm text-gray-400">Revenus Merchandising</p>
+            </div>
+          </div>
+
+          <!-- Disney × OpenAI Partnership (NEW) -->
+          <div
+            class="mt-12 bg-gradient-to-br from-purple-900/50 to-indigo-900/50 backdrop-blur-xl border-2 border-purple-500 rounded-3xl p-10"
+          >
+            <div class="text-center mb-6">
+              <div class="flex items-center justify-center gap-4 mb-4">
+                <div class="text-6xl">🏰</div>
+                <div class="text-5xl">🤝</div>
+                <div class="text-6xl">🤖</div>
+              </div>
+              <h3 class="text-4xl font-black text-purple-400 mb-4">
+                Disney × OpenAI
+              </h3>
+              <p class="text-lg text-gray-300 mb-2">
+                Annoncé le 11 décembre 2025
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="text-4xl font-black text-yellow-400 mb-2">
+                  1 Md$
+                </div>
+                <p class="text-sm text-gray-400">
+                  Investissement Disney<br />dans OpenAI
+                </p>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl font-black text-green-400 mb-2">200+</div>
+                <p class="text-sm text-gray-400">
+                  Personnages licenciés<br />(Disney, Marvel, Pixar, Star Wars)
+                </p>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl font-black text-cyan-400 mb-2">3 ans</div>
+                <p class="text-sm text-gray-400">
+                  Durée du contrat<br />de licence
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 text-center">
+              <p class="text-lg text-purple-300 italic">
+                "Vos personnages préférés générés par IA sur ChatGPT et Sora..."
+              </p>
+            </div>
+          </div>
+
+          <!-- Quote -->
+          <div class="text-center mt-12">
+            <div
+              class="inline-block bg-cyan-900/40 backdrop-blur-xl border-2 border-cyan-500 rounded-2xl px-12 py-6 max-w-4xl"
+            >
+              <p class="text-2xl text-white italic">
+                "Une fois entré dans l'univers Disney, <br />vous n'en sortez
+                jamais vraiment..."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+       ACTE 5: LE CLIMAX - "Mais attendez... Un Challenger Apparaît !"
+       [2:30 - 3:00]
+       ======================================== -->
+    <div class="slide">
+      <div
+        class="w-full min-h-screen bg-gradient-to-br from-black via-red-950 to-black flex items-center justify-center relative overflow-hidden"
+      >
+        <!-- Dramatic Background -->
+        <div class="absolute inset-0 opacity-30">
+          <div
+            class="absolute top-1/4 left-1/4 w-96 h-96 bg-red-600 rounded-full blur-3xl pulse-glow"
+          ></div>
+          <div
+            class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-yellow-500 rounded-full blur-3xl pulse-glow"
+            style="animation-delay: 1s"
+          ></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl px-8 text-center">
+          <!-- The Question -->
+          <div class="mb-12 float">
+            <div class="text-8xl mb-6">🏰</div>
+            <h2 class="text-6xl font-black mb-4">
+              <span class="gradient-text">ALORS...</span>
+            </h2>
+            <h1 class="text-7xl font-black text-white mb-8">MONOPOLE ?</h1>
+          </div>
+
+          <!-- BREAKING NEWS: Netflix rachète Warner -->
+          <div
+            class="mb-12 zoom-in bg-gradient-to-br from-red-900/60 to-red-700/60 backdrop-blur-xl border-4 border-red-500 rounded-3xl p-10"
+          >
+            <div class="flex items-center justify-center gap-6 mb-6">
+              <div class="text-7xl">🚨</div>
+              <div>
+                <div class="text-red-400 text-2xl font-bold mb-2">
+                  5 DÉCEMBRE 2025
+                </div>
+                <h3 class="text-5xl font-black text-white">
+                  NETFLIX RACHÈTE WARNER BROS.
+                </h3>
+              </div>
+              <div class="text-7xl">📺</div>
+            </div>
+            <div class="grid grid-cols-3 gap-6 mb-6">
+              <div class="bg-black/40 rounded-xl p-6">
+                <div class="text-5xl font-black text-yellow-400 mb-2">
+                  82,7 Mds$
+                </div>
+                <p class="text-sm text-gray-300">Valeur de la transaction</p>
+              </div>
+              <div class="bg-black/40 rounded-xl p-6">
+                <div class="text-4xl font-black text-green-400 mb-2">
+                  HBO Max
+                </div>
+                <p class="text-sm text-gray-300">+ Warner Bros. Studios</p>
+              </div>
+              <div class="bg-black/40 rounded-xl p-6">
+                <div class="text-4xl font-black text-purple-400 mb-2">
+                  DC + HP
+                </div>
+                <p class="text-sm text-gray-300">DC Comics + Harry Potter</p>
+              </div>
+            </div>
+            <p class="text-2xl text-red-300 font-bold italic">
+              "La plus grande consolidation depuis Disney/Fox"
+            </p>
+          </div>
+
+          <!-- Market Share Comparison NEW vs OLD -->
+          <div class="grid grid-cols-2 gap-8 mb-12">
+            <div
+              class="bg-gradient-to-br from-blue-900/40 to-blue-700/40 backdrop-blur-xl border-2 border-blue-500 rounded-2xl p-8"
+            >
+              <h4 class="text-3xl font-bold text-blue-400 mb-6">🏰 Disney</h4>
+              <ul class="text-left space-y-3 text-lg">
+                <li class="flex items-start gap-3">
+                  <span class="text-yellow-500">▸</span>
+                  <span>40% du box office mondial</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-yellow-500">▸</span>
+                  <span>Marvel, Star Wars, Pixar, Fox</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-yellow-500">▸</span>
+                  <span>228M abonnés Disney+</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-yellow-500">▸</span>
+                  <span>Partenariat OpenAI (1 Md$)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="bg-gradient-to-br from-red-900/40 to-red-700/40 backdrop-blur-xl border-2 border-red-500 rounded-2xl p-8"
+            >
+              <h4 class="text-3xl font-bold text-red-400 mb-6">
+                📺 Netflix + Warner
+              </h4>
+              <ul class="text-left space-y-3 text-lg">
+                <li class="flex items-start gap-3">
+                  <span class="text-red-500">▸</span>
+                  <span>Leader mondial du streaming</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-red-500">▸</span>
+                  <span>DC Comics, Harry Potter, HBO</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-red-500">▸</span>
+                  <span>280M+ abonnés combinés</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-red-500">▸</span>
+                  <span>Catalogue historique Warner</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Market Share Visualization -->
+          <div class="mb-12">
+            <svg
+              id="market-share-svg"
+              width="900"
+              height="280"
+              style="margin: 0 auto"
+            ></svg>
+          </div>
+
+          <!-- The Final Message -->
+          <div
+            class="bg-gradient-to-r from-yellow-900/60 to-red-900/60 backdrop-blur-xl border-4 border-yellow-500 rounded-3xl p-12 zoom-in"
+          >
+            <p class="text-4xl font-black text-white leading-relaxed mb-6">
+              "Disney n'est peut-être pas un
+              <span class="text-red-400">monopole légal</span>...<br />
+              Mais maintenant, deux empires se battent pour quelque chose de
+              bien plus puissant :"
+            </p>
+            <p class="text-5xl font-black gradient-text mb-8">
+              LE MONOPOLE CULTUREL
+            </p>
+            <div class="flex items-center justify-center gap-8 text-7xl">
+              <div class="float">🏰</div>
+              <div class="text-5xl text-yellow-400">VS</div>
+              <div class="float" style="animation-delay: 0.5s">📺</div>
+            </div>
+          </div>
+
+          <!-- Closing Question -->
+          <div class="mt-12 zoom-in" style="animation-delay: 0.3s">
+            <p class="text-3xl text-gray-300 italic">
+              "Quand deux géants contrôlent votre enfance, votre divertissement,
+              <br />vos héros, et même vos assistants IA..."
+            </p>
+            <p class="text-4xl font-black text-yellow-400 mt-4">
+              Est-ce vraiment de la compétition ou simplement le choix de votre
+              maître ?
+            </p>
+          </div>
+
+          <!-- Logo Final -->
+          <div class="mt-12 flex items-center justify-center gap-8 text-8xl">
+            <div class="float">🏰</div>
+            <div class="float" style="animation-delay: 0.5s">📺</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ============================================
+      // GLOBAL VARIABLES & UTILITIES
+      // ============================================
+
+      let currentSlide = 0;
+      let startTime = Date.now();
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+
+      // Timer
+      function updateTimer() {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        const minutes = Math.floor(elapsed / 60);
+        const seconds = elapsed % 60;
+        document.getElementById('timer').textContent = `${String(
+          minutes
+        ).padStart(2, '0')}:${String(seconds).padStart(2, '0')} / 03:00`;
+      }
+      setInterval(updateTimer, 1000);
+
+      // Progress Bar
+      function updateProgress() {
+        const progress = ((currentSlide + 1) / totalSlides) * 100;
+        document.getElementById('progress').style.width = `${progress}%`;
+      }
+
+      // Navigation
+      function showSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+
+        slides[currentSlide].classList.remove('active');
+        currentSlide = index;
+        slides[currentSlide].classList.add('active');
+        updateProgress();
+
+        // Lazy load visualizations
+        if (currentSlide === 1 && !window.timelineLoaded) {
+          createTimelineViz();
+          window.timelineLoaded = true;
+        }
+        if (currentSlide === 2 && !window.roiLoaded) {
+          createROIPieChart();
+          window.roiLoaded = true;
+        }
+        if (currentSlide === 3 && !window.ecosystemLoaded) {
+          createEcosystemViz();
+          window.ecosystemLoaded = true;
+        }
+        if (currentSlide === 4 && !window.marketShareLoaded) {
+          createMarketShareViz();
+          window.marketShareLoaded = true;
+        }
+      }
+
+      function nextSlide() {
+        showSlide(currentSlide + 1);
+      }
+      function prevSlide() {
+        showSlide(currentSlide - 1);
+      }
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevSlide();
+        }
+      });
+
+      // Click navigation
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.timer')) nextSlide();
+      });
+
+      // ============================================
+      // ACT 2: TIMELINE VISUALIZATION
+      // ============================================
+
+      async function createTimelineViz() {
+        const data = await d3.csv('./disneyaquisition.csv');
+
+        // Filter major acquisitions
+        const majorAcquisitions = [
+          {
+            company: 'Pixar',
+            year: 2006,
+            price: 7.4,
+            color: '#3b82f6',
+            emoji: '🎨',
+          },
+          {
+            company: 'Marvel',
+            year: 2009,
+            price: 4.4,
+            color: '#ef4444',
+            emoji: '🦸',
+          },
+          {
+            company: 'Lucasfilm',
+            year: 2012,
+            price: 4.0,
+            color: '#a855f7',
+            emoji: '⚔️',
+          },
+          {
+            company: '21st Century Fox',
+            year: 2019,
+            price: 71.3,
+            color: '#f97316',
+            emoji: '🦊',
+          },
+        ];
+
+        const svg = d3.select('#timeline-svg');
+        const width = svg.node().parentElement.getBoundingClientRect().width;
+        const height = 450;
+        const margin = { top: 60, right: 40, bottom: 60, left: 60 };
+        const innerWidth = width - margin.left - margin.right;
+        const innerHeight = height - margin.top - margin.bottom;
+
+        svg.attr('viewBox', [0, 0, width, height]);
+
+        const g = svg
+          .append('g')
+          .attr('transform', `translate(${margin.left},${margin.top})`);
+
+        // Scales
+        const xScale = d3
+          .scaleBand()
+          .domain(majorAcquisitions.map((d) => d.year))
+          .range([0, innerWidth])
+          .padding(0.3);
+
+        const yScale = d3
+          .scaleLinear()
+          .domain([0, d3.max(majorAcquisitions, (d) => d.price) * 1.1])
+          .range([innerHeight, 0]);
+
+        // Axes
+        g.append('g')
+          .attr('transform', `translate(0,${innerHeight})`)
+          .call(d3.axisBottom(xScale))
+          .style('color', '#FFD700')
+          .style('font-size', '16px')
+          .style('font-weight', 'bold');
+
+        g.append('g')
+          .call(
+            d3
+              .axisLeft(yScale)
+              .tickFormat((d) => `$${d}B`)
+              .ticks(6)
+          )
+          .style('color', '#FFD700')
+          .style('font-size', '14px')
+          .style('font-weight', 'bold');
+
+        // Grid
+        g.append('g')
+          .attr('class', 'grid')
+          .call(
+            d3.axisLeft(yScale).tickSize(-innerWidth).tickFormat('').ticks(6)
+          )
+          .style('stroke', 'rgba(255, 215, 0, 0.1)')
+          .style('stroke-dasharray', '3,3');
+
+        // Bars with animation
+        const bars = g
+          .selectAll('.bar')
+          .data(majorAcquisitions)
+          .join('g')
+          .attr('class', 'bar')
+          .attr('transform', (d) => `translate(${xScale(d.year)},0)`);
+
+        bars
+          .append('rect')
+          .attr('x', 0)
+          .attr('width', xScale.bandwidth())
+          .attr('y', innerHeight)
+          .attr('height', 0)
+          .attr('fill', (d) => d.color)
+          .attr('stroke', '#fff')
+          .attr('stroke-width', 2)
+          .style('filter', 'drop-shadow(0 4px 6px rgba(0,0,0,0.5))')
+          .transition()
+          .delay((d, i) => i * 300)
+          .duration(800)
+          .ease(d3.easeBounceOut)
+          .attr('y', (d) => yScale(d.price))
+          .attr('height', (d) => innerHeight - yScale(d.price));
+
+        // Emojis
+        bars
+          .append('text')
+          .text((d) => d.emoji)
+          .attr('x', xScale.bandwidth() / 2)
+          .attr('y', (d) => yScale(d.price) - 40)
+          .attr('text-anchor', 'middle')
+          .style('font-size', '40px')
+          .style('opacity', 0)
+          .transition()
+          .delay((d, i) => i * 300 + 800)
+          .duration(400)
+          .style('opacity', 1);
+
+        // Price labels
+        bars
+          .append('text')
+          .text((d) => `$${d.price}B`)
+          .attr('x', xScale.bandwidth() / 2)
+          .attr('y', (d) => yScale(d.price) - 10)
+          .attr('text-anchor', 'middle')
+          .style('fill', '#FFD700')
+          .style('font-size', '18px')
+          .style('font-weight', 'bold')
+          .style('opacity', 0)
+          .transition()
+          .delay((d, i) => i * 300 + 900)
+          .duration(400)
+          .style('opacity', 1);
+
+        // Company names
+        bars
+          .append('text')
+          .text((d) => d.company)
+          .attr('x', xScale.bandwidth() / 2)
+          .attr('y', innerHeight + 25)
+          .attr('text-anchor', 'middle')
+          .style('fill', '#fff')
+          .style('font-size', '16px')
+          .style('font-weight', 'bold');
+      }
+
+      // ============================================
+      // ACT 3: ROI PIE CHART
+      // ============================================
+
+      async function createROIPieChart() {
+        // Approximated box office data
+        const franchiseData = [
+          { name: 'Marvel/MCU', revenue: 29.5, color: '#ef4444', emoji: '🦸' },
+          { name: 'Star Wars', revenue: 12.2, color: '#a855f7', emoji: '⚔️' },
+          { name: 'Pixar', revenue: 15.4, color: '#3b82f6', emoji: '🎨' },
+          {
+            name: 'Disney Classics',
+            revenue: 45.3,
+            color: '#FFD700',
+            emoji: '🏰',
+          },
+          { name: 'Fox Assets', revenue: 35.6, color: '#f97316', emoji: '🦊' },
+        ];
+
+        const svg = d3.select('#roi-pie-svg');
+        const container = svg.node().parentElement;
+        const width = container.getBoundingClientRect().width;
+        const height = 300;
+        const radius = Math.min(width, height) / 2 - 20;
+
+        svg.attr('viewBox', [0, 0, width, height]);
+
+        const g = svg
+          .append('g')
+          .attr('transform', `translate(${width / 2},${height / 2})`);
+
+        const pie = d3
+          .pie()
+          .value((d) => d.revenue)
+          .sort(null);
+        const arc = d3
+          .arc()
+          .innerRadius(radius * 0.6)
+          .outerRadius(radius);
+
+        const arcs = g
+          .selectAll('.arc')
+          .data(pie(franchiseData))
+          .join('g')
+          .attr('class', 'arc');
+
+        arcs
+          .append('path')
+          .attr('fill', (d) => d.data.color)
+          .attr('stroke', '#000')
+          .attr('stroke-width', 2)
+          .style('filter', 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))')
+          .transition()
+          .duration(800)
+          .delay((d, i) => i * 150)
+          .attrTween('d', function (d) {
+            const interpolate = d3.interpolate(
+              { startAngle: 0, endAngle: 0 },
+              d
+            );
+            return (t) => arc(interpolate(t));
+          });
+
+        // Labels
+        arcs
+          .append('text')
+          .attr('transform', (d) => `translate(${arc.centroid(d)})`)
+          .attr('text-anchor', 'middle')
+          .style('fill', '#fff')
+          .style('font-size', '20px')
+          .style('pointer-events', 'none')
+          .text((d) => d.data.emoji)
+          .style('opacity', 0)
+          .transition()
+          .delay((d, i) => i * 150 + 800)
+          .duration(400)
+          .style('opacity', 1);
+      }
+
+      // ============================================
+      // ACT 4: ECOSYSTEM NETWORK
+      // ============================================
+
+      function createEcosystemViz() {
+        const nodes = [
+          { id: 'Disney', type: 'center', color: '#FFD700', emoji: '🏰' },
+          { id: 'Movies', type: 'content', color: '#ef4444', emoji: '🎬' },
+          { id: 'Disney+', type: 'streaming', color: '#3b82f6', emoji: '📺' },
+          {
+            id: 'Theme Parks',
+            type: 'experience',
+            color: '#10b981',
+            emoji: '🎢',
+          },
+          {
+            id: 'Merchandise',
+            type: 'products',
+            color: '#f59e0b',
+            emoji: '🛍️',
+          },
+          { id: 'ABC/ESPN', type: 'media', color: '#8b5cf6', emoji: '📡' },
+          { id: 'Hulu', type: 'streaming', color: '#06b6d4', emoji: '📱' },
+        ];
+
+        const links = [
+          { source: 'Disney', target: 'Movies' },
+          { source: 'Disney', target: 'Disney+' },
+          { source: 'Disney', target: 'Theme Parks' },
+          { source: 'Disney', target: 'Merchandise' },
+          { source: 'Disney', target: 'ABC/ESPN' },
+          { source: 'Disney', target: 'Hulu' },
+          { source: 'Movies', target: 'Disney+' },
+          { source: 'Movies', target: 'Merchandise' },
+          { source: 'Disney+', target: 'Hulu' },
+          { source: 'Theme Parks', target: 'Merchandise' },
+        ];
+
+        const svg = d3.select('#ecosystem-svg');
+        const width = svg.node().parentElement.getBoundingClientRect().width;
+        const height = 500;
+
+        svg.attr('viewBox', [0, 0, width, height]);
+
+        const simulation = d3
+          .forceSimulation(nodes)
+          .force(
+            'link',
+            d3
+              .forceLink(links)
+              .id((d) => d.id)
+              .distance(150)
+          )
+          .force('charge', d3.forceManyBody().strength(-2000))
+          .force('center', d3.forceCenter(width / 2, height / 2))
+          .force('collision', d3.forceCollide().radius(60));
+
+        const link = svg
+          .append('g')
+          .selectAll('line')
+          .data(links)
+          .join('line')
+          .attr('stroke', 'rgba(255, 215, 0, 0.4)')
+          .attr('stroke-width', 3);
+
+        const node = svg
+          .append('g')
+          .selectAll('g')
+          .data(nodes)
+          .join('g')
+          .call(
+            d3
+              .drag()
+              .on('start', dragstarted)
+              .on('drag', dragged)
+              .on('end', dragended)
+          );
+
+        node
+          .append('circle')
+          .attr('r', (d) => (d.type === 'center' ? 80 : 50))
+          .attr('fill', (d) => d.color)
+          .attr('stroke', '#fff')
+          .attr('stroke-width', 3)
+          .style('filter', 'drop-shadow(0 4px 8px rgba(0,0,0,0.5))');
+
+        node
+          .append('text')
+          .text((d) => d.emoji)
+          .attr('text-anchor', 'middle')
+          .attr('dy', 10)
+          .style('font-size', (d) => (d.type === 'center' ? '50px' : '30px'))
+          .style('pointer-events', 'none');
+
+        node
+          .append('text')
+          .text((d) => d.id)
+          .attr('text-anchor', 'middle')
+          .attr('dy', (d) => (d.type === 'center' ? 100 : 70))
+          .style('fill', '#fff')
+          .style('font-size', (d) => (d.type === 'center' ? '20px' : '14px'))
+          .style('font-weight', 'bold')
+          .style('pointer-events', 'none');
+
+        simulation.on('tick', () => {
+          link
+            .attr('x1', (d) => d.source.x)
+            .attr('y1', (d) => d.source.y)
+            .attr('x2', (d) => d.target.x)
+            .attr('y2', (d) => d.target.y);
+
+          node.attr('transform', (d) => `translate(${d.x},${d.y})`);
+        });
+
+        function dragstarted(event) {
+          if (!event.active) simulation.alphaTarget(0.3).restart();
+          event.subject.fx = event.subject.x;
+          event.subject.fy = event.subject.y;
+        }
+
+        function dragged(event) {
+          event.subject.fx = event.x;
+          event.subject.fy = event.y;
+        }
+
+        function dragended(event) {
+          if (!event.active) simulation.alphaTarget(0);
+          event.subject.fx = null;
+          event.subject.fy = null;
+        }
+      }
+
+      // ============================================
+      // ACT 5: MARKET SHARE VISUALIZATION
+      // ============================================
+
+      function createMarketShareViz() {
+        const data = [
+          { company: 'Disney Group', share: 40, color: '#FFD700' },
+          { company: 'Netflix + Warner', share: 32, color: '#ef4444' },
+          { company: 'Universal', share: 13, color: '#3b82f6' },
+          { company: 'Sony', share: 8, color: '#8b5cf6' },
+          { company: 'Autres', share: 7, color: '#6b7280' },
+        ];
+
+        const svg = d3.select('#market-share-svg');
+        const width = 900;
+        const height = 280;
+        const margin = { top: 40, right: 20, bottom: 60, left: 60 };
+        const innerWidth = width - margin.left - margin.right;
+        const innerHeight = height - margin.top - margin.bottom;
+
+        svg.attr('viewBox', [0, 0, width, height]);
+
+        const g = svg
+          .append('g')
+          .attr('transform', `translate(${margin.left},${margin.top})`);
+
+        const xScale = d3
+          .scaleBand()
+          .domain(data.map((d) => d.company))
+          .range([0, innerWidth])
+          .padding(0.2);
+
+        const yScale = d3.scaleLinear().domain([0, 50]).range([innerHeight, 0]);
+
+        // Axes
+        g.append('g')
+          .attr('transform', `translate(0,${innerHeight})`)
+          .call(d3.axisBottom(xScale))
+          .style('color', '#FFD700')
+          .style('font-size', '14px')
+          .style('font-weight', 'bold')
+          .selectAll('text')
+          .attr('transform', 'rotate(-15)')
+          .style('text-anchor', 'end');
+
+        g.append('g')
+          .call(d3.axisLeft(yScale).tickFormat((d) => `${d}%`))
+          .style('color', '#FFD700')
+          .style('font-size', '14px')
+          .style('font-weight', 'bold');
+
+        // Grid
+        g.append('g')
+          .call(d3.axisLeft(yScale).tickSize(-innerWidth).tickFormat(''))
+          .style('stroke', 'rgba(255, 215, 0, 0.1)')
+          .style('stroke-dasharray', '3,3');
+
+        // Bars
+        g.selectAll('.bar')
+          .data(data)
+          .join('rect')
+          .attr('x', (d) => xScale(d.company))
+          .attr('width', xScale.bandwidth())
+          .attr('y', innerHeight)
+          .attr('height', 0)
+          .attr('fill', (d) => d.color)
+          .attr('stroke', '#fff')
+          .attr('stroke-width', 2)
+          .transition()
+          .delay((d, i) => i * 200)
+          .duration(800)
+          .ease(d3.easeBounceOut)
+          .attr('y', (d) => yScale(d.share))
+          .attr('height', (d) => innerHeight - yScale(d.share));
+
+        // Labels
+        g.selectAll('.label')
+          .data(data)
+          .join('text')
+          .attr('x', (d) => xScale(d.company) + xScale.bandwidth() / 2)
+          .attr('y', (d) => yScale(d.share) - 10)
+          .attr('text-anchor', 'middle')
+          .style('fill', '#FFD700')
+          .style('font-size', '20px')
+          .style('font-weight', 'bold')
+          .style('opacity', 0)
+          .text((d) => `${d.share}%`)
+          .transition()
+          .delay((d, i) => i * 200 + 800)
+          .duration(400)
+          .style('opacity', 1);
+
+        // Title
+        g.append('text')
+          .attr('x', innerWidth / 2)
+          .attr('y', -15)
+          .attr('text-anchor', 'middle')
+          .style('fill', '#FFD700')
+          .style('font-size', '18px')
+          .style('font-weight', 'bold')
+          .text('Part de Marché Mondiale après Netflix/Warner (2026)');
+      }
+
+      // ============================================
+      // INITIALIZATION
+      // ============================================
+
+      updateProgress();
+    </script>
+  </body>
+</html>
